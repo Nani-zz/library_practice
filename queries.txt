@@ -1,0 +1,31 @@
+-- Задание 1. Книги Толстого
+SELECT id, title
+FROM library.books
+WHERE author = 'Толстой'
+ORDER BY id ASC;
+
+
+-- Задание 2. Пять самых поздних книг
+SELECT id, title, publication_year
+FROM library.books
+ORDER BY publication_year DESC, id ASC
+LIMIT 5;
+
+
+-- Задание 3. Наличие повестей
+SELECT
+    b.id,
+    b.title,
+    COALESCE(c.available_copies, 0) AS available_copies
+FROM library.books AS b
+LEFT JOIN library.copies AS c
+    ON b.id = c.book_id
+WHERE LOWER(b.genre) = 'повесть'
+ORDER BY b.id ASC;
+
+
+-- Задание 4. Количество книг с 1850 года
+SELECT COUNT(*) AS books_count
+FROM library.books
+WHERE publication_year >= 1850;
+

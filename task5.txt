@@ -1,0 +1,6 @@
+INSERT INTO book_selection (book_id)
+VALUES
+    (13),
+    (15),
+    (25)
+ON CONFLICT (book_id) DO NOTHING;
